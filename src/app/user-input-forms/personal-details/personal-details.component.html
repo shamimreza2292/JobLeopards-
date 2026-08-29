@@ -1,0 +1,195 @@
+
+
+<modal #personalFormModal>
+    
+    <!-- <div class="modal-header">
+        
+      </div> -->
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLongTitle">Create/update your personal details</h5>
+      </div>
+
+      <div class="modal-body">
+        <!-- <button type="button"  class="close-btn" (click)="closePersonalDetailsModal()">
+          <span aria-hidden="true">&times;</span>
+        </button> -->
+        <form [formGroup]="personalDetailsForm" (submit)="onpersonalDetailsFormSubmit(personalDetailsForm.value)">
+          
+          <div class="mb-3">
+            <div class="input-group mb-0">
+              <div class="input-group-prepend">
+                  <span class="input-group-text" id="basic-addon1"><i class="fa fa-male" aria-hidden="true"></i></span>
+              </div>
+              <input type="text" class="form-control" placeholder="Father's Name" formControlName="fatherName">
+            </div>
+            <div>
+              <p class="esc-error" *ngIf="personalDetailsForm.get('fatherName')?.touched 
+                      && (personalDetailsForm.get('fatherName')?.hasError('required') || personalDetailsForm.get('fatherName')?.hasError('whitespace'))">
+                      This field is required.</p>
+              <p class="esc-error" *ngIf="personalDetailsForm.get('fatherName')?.hasError('maxlength')">Maximum 60 characters allowed.</p>
+            </div>
+
+          </div>
+          
+
+          <div class="mb-3">
+            <div class="input-group mb-0">
+              <div class="input-group-prepend">
+                  <span class="input-group-text" id="basic-addon1"><i class="fa fa-female" aria-hidden="true"></i></span>
+                </div>
+              <input type="text" class="form-control" placeholder="Mother's Name" formControlName="motherName">
+            </div>
+
+            <div>
+              <p class="esc-error" *ngIf="personalDetailsForm.get('motherName')?.touched 
+                      && (personalDetailsForm.get('motherName')?.hasError('required') || personalDetailsForm.get('motherName')?.hasError('whitespace'))">
+                      This field is required.</p>
+              <p class="esc-error" *ngIf="personalDetailsForm.get('motherName')?.hasError('maxlength')">Maximum 60 characters allowed.</p>
+            </div>
+          </div>
+          
+          
+          
+          
+          <div class="mb-3">
+            <div class="input-group mb-0">
+              <div class="input-group-prepend">
+                <span class="input-group-text" id="basic-addon1"><i class="fa fa-birthday-cake" aria-hidden="true"></i></span>
+              </div>
+              <input type="date" class="form-control" placeholder="Date of Birth" formControlName="dateOfBirth"> 
+            </div>
+
+            <div>
+              <p class="esc-error" *ngIf="personalDetailsForm.get('dateOfBirth')?.touched 
+                      && (personalDetailsForm.get('dateOfBirth')?.hasError('required') || personalDetailsForm.get('dateOfBirth')?.hasError('whitespace'))">
+                      This field is required.</p>
+              <!-- <p class="esc-error" *ngIf="personalDetailsForm.get('dateOfBirth')?.hasError('maxlength')">Maximum 60 characters allowed.</p> -->
+            </div>
+          </div>
+
+
+
+
+ 
+
+
+           <div class="mb-1">
+            <div class="input-group gender-input mb-0">
+              <label class="gender-label">Gender:</label>
+              <div class="form-check">
+                  <input class="form-check-input" id="gender1" type="radio" name="gender" value="Male" formControlName="gender" >
+                  <label class="form-check-label" for="gender1">
+                      Male
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" id="gender2" type="radio" name="gender" value="Female" formControlName="gender">
+                  <label class="form-check-label" for="gender2">
+                      Female
+                  </label>
+                </div>
+            </div>
+            <div>
+              <p class="esc-error" *ngIf="personalDetailsForm.get('gender')?.touched 
+                      && (personalDetailsForm.get('gender')?.hasError('required'))">
+                      This field is required.</p>
+              <!-- <p class="esc-error" *ngIf="personalDetailsForm.get('dateOfBirth')?.hasError('maxlength')">Maximum 60 characters allowed.</p> -->
+            </div>
+          </div>
+
+
+
+          <div class="mb-3">
+            <div class="input-group marital-input mb-0">
+              <label class="marital-label">Marital Status:</label>
+              <div class="form-check">
+                  <input class="form-check-input" id="marital1" type="radio" name="maritalStatus" value="married" formControlName="maritalStatus" >
+                  <label class="form-check-label " for="marital1">
+                    Married
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" id="marital2" type="radio" name="maritalStatus" value="unmarried" formControlName="maritalStatus">
+                  <label class="form-check-label" for="marital2">
+                    Unmarried
+                  </label>
+                </div>
+            </div>
+
+            <div>
+              <p class="esc-error" *ngIf="personalDetailsForm.get('maritalStatus')?.touched 
+                      && (personalDetailsForm.get('maritalStatus')?.hasError('required'))">
+                      This field is required.</p>
+              <!-- <p class="esc-error" *ngIf="personalDetailsForm.get('dateOfBirth')?.hasError('maxlength')">Maximum 60 characters allowed.</p> -->
+            </div>
+          </div>
+         
+           
+
+          <div class="mb-3">
+            <div class="input-group mb-0">
+              <div class="input-group-prepend">
+                  <span class="input-group-text" id="basic-addon1"><i class="fa fa-globe" aria-hidden="true"></i></span>
+                </div>
+              <!-- <input type="text" class="form-control" placeholder="Nationality" formControlName="nationality">  -->
+
+              <select class="form-control" name="nationality" id="nationality" formControlName="nationality">
+                  <option *ngFor="let country of countrylist" [value]="country.nationality">{{country.nationality}}</option>
+              </select>
+            </div>
+
+            <div>
+              <p class="esc-error" *ngIf="personalDetailsForm.get('nationality')?.touched 
+                      && (personalDetailsForm.get('nationality')?.hasError('required'))">
+                      This field is required.</p>
+              <!-- <p class="esc-error" *ngIf="personalDetailsForm.get('dateOfBirth')?.hasError('maxlength')">Maximum 60 characters allowed.</p> -->
+            </div>
+          </div>
+          
+          <div class="mb-3">
+            <div class="input-group mb-0">
+              <div class="input-group-prepend">
+                  <span class="input-group-text" id="basic-addon1"><i class="fa fa-moon-o" aria-hidden="true"></i></span>
+                </div>
+              <!-- <input type="text" class="form-control" placeholder="Religion" formControlName="religion">  -->
+              <select class="form-control" name="religion" id="religion" formControlName="religion">
+                  <option value="Islam">Islam</option>
+                  <option value="Christianity">Christianity</option>
+                  <option value="Hinduism">Hinduism</option>
+                  <option value="Buddhism">Buddhism</option>
+                  <option value="Judaism">Judaism</option>
+              </select>
+            </div>
+            <div>
+              <p class="esc-error" *ngIf="personalDetailsForm.get('religion')?.touched 
+                      && (personalDetailsForm.get('religion')?.hasError('required'))">
+                      This field is required.</p>
+              <!-- <p class="esc-error" *ngIf="personalDetailsForm.get('dateOfBirth')?.hasError('maxlength')">Maximum 60 characters allowed.</p> -->
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <div class="input-group mb-0">
+              <div class="input-group-prepend">
+                <span class="input-group-text" id="basic-addon1"><i class="fa fa-map-marker" aria-hidden="true"></i></span>
+              </div>
+              <input type="text" class="form-control" placeholder="Current Location" formControlName="currentLocation"> 
+            </div>
+            <div>
+              <p class="esc-error" *ngIf="personalDetailsForm.get('currentLocation')?.touched 
+                      && (personalDetailsForm.get('currentLocation')?.hasError('required') || personalDetailsForm.get('currentLocation')?.hasError('whitespace'))">
+                      This field is required.</p>
+              <p class="esc-error" *ngIf="personalDetailsForm.get('currentLocation')?.hasError('maxlength')">Maximum 60 characters allowed.</p>
+            </div>
+          </div>
+
+          <div class="mt-3  float-right">
+            <button type="button" class="btn cancel-btn" (click)="closePersonalDetailsModal()">Cancle</button>
+            <button type="submit" class="btn submit-btn ml-2">Submit</button>
+          </div>
+    
+        </form>
+      </div>
+    
+
+</modal> 

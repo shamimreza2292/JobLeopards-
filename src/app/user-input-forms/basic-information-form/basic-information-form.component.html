@@ -1,0 +1,146 @@
+<modal class="basic-information-form-modal" #basicInformationForomModal>
+    <!-- <div class="modal-header">
+     
+    </div> -->
+
+    <div class="modal-header">
+        <h5 class="modal-title">Please enter your basic information </h5>
+    </div>
+
+    <div class="modal-body">
+        <!-- <button type="button" class="close-btn" (click)="close()">
+            <span aria-hidden="true">&times;</span>
+        </button> -->
+
+            <form class="basic-informaton-form" [formGroup]="basicInformationForm" (ngSubmit)="submitBasicForm(basicInformationForm.value)">
+                
+
+                <div class="mb-3">
+                    <div class="input-group mb-0">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text"><i class="fa fa-user" aria-hidden="true"></i></span>
+                        </div>
+                        <input type="text" class="form-control" formControlName="name" placeholder="Name" aria-label="Name">
+                    </div>
+
+                    <div>
+                        <p class="esc-error" *ngIf="basicInformationForm.get('name')?.touched && 
+                                (basicInformationForm.get('name')?.hasError('required') || basicInformationForm.get('name')?.hasError('whitespace'))">
+                          Name is required.  
+                        </p>
+                    </div>
+                </div>
+
+
+                <div class="mb-3">
+                    <div class="input-group mb-0">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text"><i class="fa fa-envelope" aria-hidden="true"></i></span>
+                        </div>
+                        <input type="email" class="form-control" formControlName="email" placeholder="Email" aria-label="email">
+                    </div>
+                    <div >
+                        <p class="esc-error" *ngIf="basicInformationForm.get('email')?.hasError('required') &&
+                                basicInformationForm.get('email')?.touched">
+                            Email is required.
+                        </p>
+                        <p class="esc-error" *ngIf="basicInformationForm.get('email')?.hasError('email') && basicInformationForm.get('email')?.touched">
+                            Please enter a valid email address.
+                        </p>
+                    </div>
+                    
+                </div>
+
+                <div class="mb-3">
+                    <div class="input-group mb-0">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text"><i class="fa fa-phone" aria-hidden="true"></i></span>
+                        </div>
+                        <select class="country-code-dropdown" name="countrycode" id="countrycode"
+                         formControlName="countryCode" (change)="onCountryCodeChange()">
+                         <option
+                            *ngFor="let country of countries"
+                            [value]="country.code"
+                        >
+                            {{ country.name }} ({{ country.code }})
+                        </option>
+                            <!-- <option value="+880">Bangladesh(+880)</option>
+                            <option value="+66">Thailand(+66)</option>
+                            <option value="+1">Canada(+1)</option>
+                            <option value="+61">Australia(+61)</option>
+                            <option value="+64">New Zealand(+64)</option>
+                            <option value="+60">Malaysia(+60)</option>
+                            <option value="">Other Country</option> -->
+                        </select>
+
+
+
+                        <input type="number" class="form-control" formControlName="phoneNumber" placeholder="Phone Number">
+                    </div>
+                    <div >
+                        <p class="esc-error" *ngIf="basicInformationForm.get('phoneNumber')?.hasError('required') &&
+                                basicInformationForm.get('phoneNumber')?.touched">
+                            Phone number is required.
+                        </p>
+                        <p class="esc-error" *ngIf="basicInformationForm.get('phoneNumber')?.hasError('minlength') &&
+                                basicInformationForm.get('phoneNumber')?.touched">
+                            Mobile number is too short.
+                        </p>
+                        <p class="esc-error" *ngIf="basicInformationForm.get('phoneNumber')?.hasError('maxlength') &&
+                                basicInformationForm.get('phoneNumber')?.touched">
+                            Mobile number is too long.
+                        </p>
+                        <p class="esc-error" *ngIf="basicInformationForm.get('phoneNumber')?.hasError('pattern') &&
+                                basicInformationForm.get('phoneNumber')?.touched">
+                            Invalid mobile number for the selected country.
+                        </p>
+                    </div>
+                </div>
+                
+
+                <div class="mb-3">
+                     <div class="input-group mb-0">
+                        <div class="input-file " >
+                            <div class="img-preview">
+                                <!-- <label *ngIf="!this.selectedImageUrl">Select Image:</label> -->
+                                <label>Choose Image</label>
+                                <input type="file"   class="form-control" placeholder="upload image" (change)="onFileChange($event)"/>    
+                                <img [src]="this.selectedImageUrl ? this.selectedImageUrl : '../../../assets/images/upload-icon-20631.png' " alt="upload-image">
+                                <!-- <img src="../../../assets/images/upload-icon-20631.png" alt="upload-image"> -->
+                            </div>
+                            <!-- <span>{{selectedImageUrl ? selectedImageUrl : 'Choose file'}}</span> -->
+                        </div>                    
+                        <input type="hidden" formControlName="profileImage" name="fileHidden"/> 
+                    </div>
+
+                    <div >
+                        <p class="esc-error" *ngIf="basicInformationForm.get('profileImage')?.hasError('required') &&
+                                basicInformationForm.get('profileImage')?.touched">
+                            Image is required.
+                        </p>
+                    </div>
+                </div> 
+
+
+               
+
+                <div class="form-group ">
+                    <textarea  class="form-control" rows="5" formControlName="address" placeholder="Write address..."></textarea>
+                     <div>
+                        <p class="esc-error" *ngIf="basicInformationForm.get('address')?.touched 
+                            && (basicInformationForm.get('address')?.hasError('required') || basicInformationForm.get('address')?.hasError('whitespace'))">
+                          Address is required.  
+                        </p>
+
+                        <p class="esc-error" *ngIf="basicInformationForm.get('address')?.hasError('maxlength')">
+                            Maximum 100 characters allowed.
+                        </p>
+                    </div>
+                </div>
+                <div class="mt-3 float-right">
+                    <button type="button" class="btn cancel-btn mr-3" (click)="close()">Cancel</button>
+                    <button type="submit" class="btn submit-btn float-right"  >Submit</button>
+                </div>
+            </form>
+    </div>
+  </modal>

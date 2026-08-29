@@ -1,0 +1,29 @@
+
+
+
+
+.gender-input .gender-label,
+.marital-input .marital-label{
+    font-weight: 500;
+}
+
+.gender-input,
+.marital-input{
+    font-size: 14px;
+}
+
+
+.form-check{
+    padding-left: 10px;
+}
+.form-check-input{
+    margin-top: 3px;
+    margin-left: 3px;
+}
+
+.gender-input input[type="radio"] ,
+.marital-input input[type="radio"] {
+  accent-color: #7d7d7d; /* Changes the checked color to orange */
+}
+
+

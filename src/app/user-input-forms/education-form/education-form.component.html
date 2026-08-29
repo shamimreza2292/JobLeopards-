@@ -1,0 +1,75 @@
+
+<modal #educationFormModal>
+
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLongTitle">Create/update your skil</h5>
+      </div>
+
+      <div class="modal-body">
+        <!-- <button type="button" class="close-btn" (click)="closeEducationFormModal()">
+          <span aria-hidden="true">&times;</span>
+        </button> -->
+        <form [formGroup]="educationFrom" (submit)="onEducationFormSubmit(educationFrom.value)">
+        
+          <div class="mb-3">
+            <div class="input-group mb-0">
+              <div class="input-group-prepend">
+                  <span class="input-group-text" id="basic-addon1"><i class="fa fa-graduation-cap" aria-hidden="true"></i></span>
+              </div>
+              <!-- <label>Name of Degree</label> -->
+              <input type="text" class="form-control" placeholder="Name of degree" formControlName="nameOfDegree">
+            </div>
+            <div>
+              <p class="esc-error" *ngIf="educationFrom.get('nameOfDegree')?.touched 
+                      && (educationFrom.get('nameOfDegree')?.hasError('required') || educationFrom.get('nameOfDegree')?.hasError('whitespace'))">
+                      This field is required.</p>
+              <p class="esc-error" *ngIf="educationFrom.get('nameOfDegree')?.hasError('maxlength')">Value cannot be greater than 60</p>
+            </div>  
+
+          </div>
+    
+          <div class="mb-3">
+            <div class="input-group mb-0">
+              <div class="input-group-prepend">
+                  <span class="input-group-text" id="basic-addon1"><i class="fa fa-university" aria-hidden="true"></i></span>
+              </div>
+                <!-- <label>Name Of Institute</label> -->
+                <input type="text" class="form-control" placeholder="Name Of Institute" formControlName="nameOfInstitute">
+            </div>  
+            <div>
+              <p class="esc-error" *ngIf="educationFrom.get('nameOfInstitute')?.touched 
+                      && (educationFrom.get('nameOfInstitute')?.hasError('required') || educationFrom.get('nameOfInstitute')?.hasError('whitespace'))">
+                      This field is required.</p>
+              <p class="esc-error" *ngIf="educationFrom.get('nameOfInstitute')?.hasError('min')">Value cannot be greater than 100</p>
+            
+            </div>
+
+          </div> 
+
+          <div class="mb-3"> 
+            <div class="input-group mb-0">
+              <div class="input-group-prepend">
+                  <span class="input-group-text" id="basic-addon1"><i class="fa fa-calendar" aria-hidden="true"></i></span>
+              </div>
+              <!-- <label>Passing Year</label> -->
+              <input type="number" min="1900" max="2500" class="form-control" placeholder="Passing Year" formControlName="passingYear">
+            </div> 
+            <div>
+              <p class="esc-error" *ngIf="educationFrom.get('passingYear')?.touched 
+                      && (educationFrom.get('passingYear')?.hasError('required'))">
+                      This field is required.</p>
+
+               <p class="esc-error" *ngIf="educationFrom.get('passingYear')?.hasError('min')">Date cannot be less than 1900</p>
+              <p class="esc-error" *ngIf="educationFrom.get('passingYear')?.hasError('max')">Date cannot be greater than 2500</p>
+              <p class="esc-error" *ngIf="educationFrom.get('passingYear')?.hasError('pattern')">Date length Must be 4</p>
+            </div> 
+          </div>
+          
+          <div class="mt-3  float-right">
+            <button type="button" class="btn cancel-btn mr-3" (click)="closeEducationFormModal()">Cancle</button>
+            <button type="submit" class="btn submit-btn">Submit</button>
+          </div>
+    
+        </form>
+      </div>   
+</modal>

@@ -1,0 +1,58 @@
+<modal #skillFormModal>
+   
+    <div class="modal-header">
+      <h5 class="modal-title" id="exampleModalLongTitle">Create/update your skil</h5>
+    </div>
+
+
+      <div class="modal-body">
+        <!-- <button type="button" class="close-btn" (click)="closeSkilForm()">
+            <span aria-hidden="true">&times;</span>
+        </button> -->
+
+        <form [formGroup]="skilFrom" (submit)="onSkilFormSubmit(skilFrom.value)">
+          
+          <div class="mb-3">
+            <div class="input-group mb-0">
+              <div class="input-group-prepend">
+                  <span class="input-group-text" id="basic-addon1"><i class="fa fa-line-chart" aria-hidden="true"></i></span>
+              </div>
+              <!-- <label>Skill</label> -->
+              <input type="text" class="form-control" placeholder="Skill" formControlName="skilName">
+            </div>
+            <div>
+              <p class="esc-error" *ngIf="skilFrom.get('skilName')?.touched 
+                      && (skilFrom.get('skilName')?.hasError('required') || skilFrom.get('skilName')?.hasError('whitespace'))">
+                      This field is required.</p>
+              <p class="esc-error" *ngIf="skilFrom.get('skilName')?.hasError('maxlength')">Maximum 60 characters is allowed.</p>
+            </div>
+          </div> 
+    
+          <div class="mb-3">
+            <div class="input-group mb-0">
+              <div class="input-group-prepend">
+                  <span class="input-group-text" id="basic-addon1"><i class="fa fa-bar-chart" aria-hidden="true"></i></span>
+                </div>
+                <!-- <label>Confident Lavel</label> -->
+                <input type="number" min="0" max="100" class="form-control" placeholder="Confident Lavel" formControlName="confidentLavel">
+            </div> 
+            <div>
+              <p class="esc-error" *ngIf="skilFrom.get('confidentLavel')?.touched 
+                      && (skilFrom.get('confidentLavel')?.hasError('required') || skilFrom.get('confidentLavel')?.hasError('whitespace'))">
+                      This field is required.</p>
+              <p class="esc-error" *ngIf="skilFrom.get('confidentLavel')?.hasError('max')">Value cannot be greater than 100</p>
+            </div>  
+
+          </div>
+         
+          
+          <!-- <button type="button" class="btn btn-secondary" (click)="closeSkilForm()">cancle</button> -->
+          <div class="mt-3 float-right">
+            <button type="button" class="btn cancel-btn mr-3" (click)="closeSkilForm()">Cancel</button>
+             <button type="submit" class="btn submit-btn">submit</button>
+            </div>
+        </form>
+      </div>  
+
+
+</modal>

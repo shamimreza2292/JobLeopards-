@@ -1,0 +1,24 @@
+<modal class="basic-information-form-modal" #objectiveFormModal>
+
+    <div class="modal-header">
+        <h5>Please enter objective.</h5>
+    </div>
+
+    <div class="modal-body">
+        <!-- <button type="button" class="close-btn" (click)="close()">
+            <span aria-hidden="true">&times;</span>
+          </button> -->
+            <form class="basic-informaton-form" [formGroup]="objectiveForm" (ngSubmit)="submitObjectiveForm(objectiveForm.value)">
+                <div class="input-group mb-3">
+                    <textarea  class="form-control" rows="10" formControlName="objective" placeholder="Write Objective..."  (input)="isObjectiveFieldTextLengthValid($event.target.value)"></textarea>
+                </div>
+                <p class="esc-error" *ngIf="this.isObjectiveTextLengthvalid">Maximum word limit is 80</p>
+
+                <div class="mt-3  float-right">
+                    <button type="button" class="btn cancel-btn mr-3" (click)="close()">Cancel</button>
+                    <button type="submit" class="btn submit-btn">submit</button>
+                </div>
+
+            </form>
+    </div>
+  </modal>

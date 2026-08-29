@@ -1,0 +1,199 @@
+@use "../../variable" as *;
+ 
+
+
+
+.main-container{
+
+    .left-panel{
+        width: 220px;
+        height: 100vh;
+        // border: 1px solid #000;
+        border-left: 0;
+        position: absolute;
+        // left: 80px;
+        // top: 50%;
+        background: #6c757d;
+        // transform: translate(0%, -50%);
+        overflow-y: auto;
+        left: -220px;
+    }
+
+    .mobile-nav{
+        
+
+
+    }
+    
+    
+    
+    .right-panel{
+        width: 100%;
+        min-height: 100vh;
+        background-image: url(../../assets/images/background/bg_main_1.jpg);
+        background-repeat: no-repeat;
+        background-position: center;
+        background-attachment: fixed;
+        background-size: cover;
+        // margin-left: 220px;
+        .right-panel-overlay{
+            // background: linear-gradient(222deg, #1c1c1c6e, #383838);
+            background: #e1e6eb;
+            // padding: 25px 0;
+            // min-height: 100%;
+        }
+
+        // .right-side-button{
+        //     position: fixed;
+        //     right: 30px;
+        //     bottom: 50%;
+
+        //     button{
+        //         width: 70px;
+        //         height: 70px;
+        //         border: 1px  solid #ff7979;
+        //         border-radius: 50%;
+        //         background: #e91e63;
+        //         img{
+        //             pointer-events: none;
+        //             width: 100%;
+        //         }
+        //     }
+            
+        // }
+
+        .inner{
+            width: 1200px;
+            height: calc(100% - 50px);
+            background: #ffffff;
+            margin: 0 auto;
+            // box-shadow: rgba(0, 0, 0, 0.08) 0px 4px 12px;
+            position: relative;
+            border-right: 2px solid #6c757d;
+            .main-header{
+                // border-bottom: 2px dashed #cfcfcf;
+                padding: 10px 20px;
+                display: flex;
+                justify-content: space-between;
+                background: #6c757d;
+                .text-and-mobile-menu{
+                    p{
+                        display: inline-block;
+                        color: #fff;
+                        font-weight: 600;
+                        margin-top: 7px;
+                        text-transform: uppercase;
+                    }
+                }
+                .mobile-nav-button{
+                    display: none;
+                    border: 1px solid #000;
+                    margin-right: 15px;
+                    padding: 1px 10px;
+                    border-radius: 0;
+                }
+                .button-section{
+                    button{
+                        padding: 0px 10px;
+                        border-radius: 0px;
+                        background: #495057;
+                        color: #fff;
+                        font-weight: 500;
+                        font-size: 13px;
+                        height: 30px;
+                        min-width: 150px;
+                        line-height: 28px;
+                        /* padding: 0; */
+                        border-top-left-radius: 40px;
+                        border-bottom-right-radius: 40px; 
+                        &:focus{
+                            box-shadow: none;
+                        }
+                        &:hover{
+                            background: $button-hover-color;
+                        }
+                    }
+                }
+            }
+            .main-body{
+                padding: 20px;
+                height: calc(100vh - 57px);
+                overflow-y: auto;
+            }
+        }
+        
+    }
+    
+}
+ 
+
+
+@media (min-width: 1400px) and (max-width: 1660px) {
+
+    .main-container{
+        .right-panel{
+            .inner{
+                    width: 1140px;
+                    left: 90px;
+                    position: relative;
+            }
+        } 
+    }
+
+
+}
+
+
+@media (max-width: 1399px) {
+
+
+    .main-container{
+        .right-panel{
+            .inner{
+                width: 100%;
+            }
+        } 
+    }
+
+
+    .main-container {
+        .right-panel {
+            .inner{
+                 .main-header {
+                    .mobile-nav-button{
+                        display: inline-block;
+                    }
+                 }
+            }
+        }
+    }
+    
+    .mobile-nav-button{
+        
+    }
+
+
+    .main-container{
+        .left-panel{
+        // display: none;
+          position: fixed ;
+          top: 0;
+          left: 0;
+          z-index: 1000;
+
+        }
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 999;
+        }
+    }
+
+
+ }
+
+

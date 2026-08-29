@@ -1,0 +1,116 @@
+
+
+<modal #workExperienceModal>
+    
+    <!-- <div class="modal-header">
+       
+      </div> -->
+
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLongTitle">Create/update your skil</h5>
+      </div>
+
+
+      <div class="modal-body">
+        <!-- <button type="button" class="close-btn" (click)="closeWorkExperienceModal()">
+          <span aria-hidden="true">&times;</span>
+        </button> -->
+        <form [formGroup]="workExperienceForm" (submit)="onworkExperienceFormSubmit(workExperienceForm.value)">
+         
+         <div class="mb-3">
+            <div class="input-group mb-0">
+              <div class="input-group-prepend">
+                <span class="input-group-text" id="basic-addon1"><i class="fa fa-building-o" aria-hidden="true"></i></span>
+              </div>
+              <!-- <label>Company Name</label> -->
+              <input type="text" class="form-control" placeholder="Company Name" formControlName="companyName">
+            </div>
+            <div>
+              <p class="esc-error" *ngIf="workExperienceForm.get('companyName')?.touched 
+                      && (workExperienceForm.get('companyName')?.hasError('required') || workExperienceForm.get('companyName')?.hasError('whitespace'))">
+                      This field is required.</p>
+              <p class="esc-error" *ngIf="workExperienceForm.get('companyName')?.hasError('maxlength')">Maximum 60 characters is allowed.</p>
+            </div>
+
+          </div>
+
+
+
+
+          <div class="mb-3">
+            <div class="input-group mb-0">
+              <div class="input-group-prepend">
+                <span class="input-group-text" id="basic-addon1"><i class="fa fa-id-badge" aria-hidden="true"></i></span>
+              </div>
+              <input type="text" class="form-control" placeholder="Designation" formControlName="designation">
+            </div>
+            <div>
+              <p class="esc-error" *ngIf="workExperienceForm.get('designation')?.touched 
+                      && (workExperienceForm.get('designation')?.hasError('required') || workExperienceForm.get('designation')?.hasError('whitespace'))">
+                      This field is required.</p>
+              <p class="esc-error" *ngIf="workExperienceForm.get('designation')?.hasError('maxlength')">Maximum 60 characters is allowed.</p>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <div class="input-group mb-0">
+              <!-- <div class="input-group-prepend">
+                <span class="input-group-text" id="basic-addon1">@</span>
+              </div> -->
+              <textarea type="text" class="form-control" rows="5" placeholder="Responsibilities" formControlName="responsibilities"></textarea>
+            </div>
+            <div>
+              <p class="esc-error" *ngIf="workExperienceForm.get('responsibilities')?.touched 
+                      && (workExperienceForm.get('responsibilities')?.hasError('required') || workExperienceForm.get('responsibilities')?.hasError('whitespace'))">
+                      This field is required.</p>
+              <p class="esc-error" *ngIf="workExperienceForm.get('responsibilities')?.hasError('maxlength')">Maximum 280 characters is allowed.</p>
+            </div>
+          </div>
+
+
+
+          <div class="mb-3">
+            <div class="input-group mb-0">
+              <div class="input-group-prepend">
+                <span class="input-group-text" id="basic-addon1"><i class="fa fa-calendar" aria-hidden="true"></i></span>
+              </div>
+              <input type="date" class="form-control" placeholder="Start Date (mm/dd/yy)" formControlName="startDate">
+            </div>
+            <div>
+              <p class="esc-error" *ngIf="workExperienceForm.get('startDate')?.touched 
+                      && (workExperienceForm.get('startDate')?.hasError('required') || workExperienceForm.get('startDate')?.hasError('whitespace'))">
+                      This field is required.</p>
+              <!-- <p class="esc-error" *ngIf="workExperienceForm.get('startDate')?.hasError('maxlength')">Maximum 150 characters is allowed.</p> -->
+            </div>
+          </div>
+
+          <div class="form-check mb-10">
+            <!-- <div class="input-group-prepend">
+              <span class="input-group-text" id="basic-addon1">@</span>
+            </div> -->
+            <input type="checkbox" class="form-check-input" (click)="onContinueCheckBoxClick($event)" id="continue" formControlName="continuing">
+            <label class="form-check-label" for="continue">Continuing</label>
+          </div>
+
+          
+          
+    
+          <div class="input-group" *ngIf="!isCountinueWork">
+            <div class="input-group-prepend">
+              <span class="input-group-text" id="basic-addon1"><i class="fa fa-calendar" aria-hidden="true"></i></span>
+            </div>
+              <input type="date" class="form-control" placeholder="End Date (mm/dd/yy)" formControlName="endDate">
+          </div>   
+         
+          
+          <!-- <button type="button" class="btn btn-secondary submit-btn" (click)="closeWorkExperienceModal()">cancle</button> -->
+           <div class="mt-3 float-right">
+            <button type="button" class="btn cancel-btn mr-3" (click)="closeWorkExperienceModal()">Cancel</button>
+            <button type="submit" class="btn submit-btn">submit</button>
+            </div>
+    
+        </form>
+      </div>
+    
+
+</modal> 

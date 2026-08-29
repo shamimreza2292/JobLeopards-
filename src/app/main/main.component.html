@@ -1,0 +1,76 @@
+<div class="container-fluid main-container" style="padding-left: 0; padding-right: 0;">
+
+
+
+
+
+
+        
+      
+      
+        <div class="right-panel">
+
+           
+
+
+
+            <div class="right-panel-overlay">
+                <!-- <div class="right-side-button">
+                    <button class="btn"><img src="./assets/images/download.png" alt=""></button>
+                </div> -->
+                <div class="inner" #mainbody>
+
+                    <!-- <div class="left-panel" #leftPanel (window:resize)="positioningOfLeftPanel()"> -->
+                    <div class="overlay" *ngIf="isLeftPanelMenuOpen" (click)="toggleNav()"></div>
+                    <div class="left-panel" #leftPanel  [@slideInOut]="isMobileMenuOpen ? (isLeftPanelMenuOpen ? 'open' : 'closed') : 'desktop' " (window:resize)="onCheckScreenWidth()">
+                        <!-- navigation part --> 
+                        <left-panal-nav></left-panal-nav>
+                    </div> 
+
+
+                    <!-- afdasdfa we  -->
+
+                    
+
+                    <div class="row">
+                        <div class="col-12">
+                            <header class="main-header">
+                                <div class="text-and-mobile-menu">
+                                    <button class="btn mobile-nav-button" (click)="toggleNav()"><i class="fa fa-bars" aria-hidden="true"></i></button>
+                                    <p>Design your own cv</p>
+                                </div>
+                                <div class="button-section">
+                                    <button class="btn " *ngIf="isLoggedIn" (click)="onEditCv()"> {{dataService.isCvOnEditMode ? "Stop Editing CV" : "Edit your CV" }} </button>
+                                    <button class="btn ml-2" *ngIf="!isLoggedIn" (click)="onSignupModalOpen()">Create your cv</button>
+                                    <button class="btn ml-2" *ngIf="!isLoggedIn" (click)="onLoginBtnClick()">Login</button>
+                                    <button class="btn ml-2" *ngIf="isLoggedIn" (click)="opemDownloadModal()">Download</button>
+                                    <button class="btn ml-2" *ngIf="isLoggedIn" (click)="onLogoutButtonClick()">Logout</button>
+                                </div>
+                            </header>
+
+                            
+                        </div>
+                    </div>
+
+                    
+    
+                    <div class="main-body" id="cvDocxBody">
+                        <router-outlet></router-outlet> 
+                    </div>
+                  
+                </div>
+            </div>
+          
+        </div>  
+
+</div>
+
+
+
+
+
+<login-form [isOpenLoginForm]="isLoginFormOpen" (isLoginFormClose)="isLoginFormClose()" ></login-form>
+
+<signup-form [isSignupModalOpen]="isSignupFormOpen" (isSignupModalClose)="onSignupModalClose()"></signup-form>
+
+<cv-download #cvDownloadModal ></cv-download>
